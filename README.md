@@ -118,7 +118,43 @@ Train sentiment models and fit text features using **train.jsonl only**; reserve
 | `medreview/pool.py` | `python -m medreview.pool` pools the top 10 results of each method for 25 queries into `reports/relevance_judgments_pool.csv` for relevance judging. |
 | `medreview/evaluation.py` | `python -m medreview.evaluation` reports Precision@10 and nDCG@10 from the judged `reports/relevance_judgments_pool.xlsx`. |
 
-TODO: ADD DETAILS
+Three retrieval methods were implemented to search medication reviews and compare their effectiveness: TF-IDF, BM25, and RM3.
+- TF-IDF: Ranks reviews based on the frequency of query terms in each review and their inverse document frequency across the collection.
+- BM25: Uses term frequency, inverse document frequency, and document length normalization to rank relevant reviews.
+- RM3: Uses BM25 results as feedback to expand the original query with additional terms from highly ranked reviews. This allows the search to consider related terms that may not have appeared in the original query.
+
+## Relevance Judgements
+To evaluate retrieval performance, 25 queries covering different modifications and concerns were created. pool.py collects the top 10 results from each retrieval method for every query and combines them into a pool of candidate reviews. Duplicate reviews within a query are removed so each query-review pair only needs to be evaluated once.
+The pooled results were manually assessed for relevance using binary labels (relevant or not relevant). A total of 396 query-review pars were evaluated. The relevance judgements and retrieval rankings were orgnaized in reports/relevance_judgements_pool.xlsx.
+
+## Retrieval Evaluation
+The retrieval methods were evaluated using two metrics:
+- Precision@10: Measures the proportion of relevant reviews among the top 10 search results.
+- nDCG@10: Measures how effectively relevant reviews are ranked near the top of the search results, taking their positions into account.
+
+Evaluation.py reads the relevance judgements and retrieval rankings from the Excel spreadsheet, calculates both metrics for each retrieval methods, and prints the results in the terminal. 
+
+## Evaluation Results
+| Retrieval Method | Precision@10 | nDCG@10 |
+| --- | --- | --- |
+| TF-IDF | 0.9480 | 0.9710 |
+| BM25 | 0.9480 | 0.9643 |
+| BM3 | 0.9480 | 0.9765 |
+
+## Running the Retrieval Experiments
+Run the following commands
+```python
+# Compare the three retrieval methods
+python -m medreview.compare
+
+# Generate pooled results for relevance judging
+python -m medreview.pool
+
+# Evaluate retrieval performance
+python -m medreview.evaluation
+```
+The evaluation command requires the manually completed reports/relevance_judgements_pool.xlsx spreadsheet. The evaluation results are printed directly in the terminal. 
+
 
 ## Part 3: Aspect classification and side-effect extraction
 
