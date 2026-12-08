@@ -1,4 +1,4 @@
-"""Portable disk-backed inverted index, with a small BM25 smoke-test search API."""
+"""Disk-backed inverted index in SQLite, with BM25 search."""
 import heapq
 import json
 import math
@@ -26,6 +26,7 @@ CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 
 
 def build_index(processed_dir, index_path, splits=("train", "test")):
+    """Build the SQLite index from the cleaned JSONL files and return its metadata."""
     if not splits or len(set(splits)) != len(splits) or set(splits) - {"train", "test"}:
         raise ValueError("Choose distinct train/test splits")
     processed_dir, index_path = Path(processed_dir), Path(index_path)
@@ -89,6 +90,7 @@ def build_index(processed_dir, index_path, splits=("train", "test")):
 
 
 class SearchIndex:
+    """Read-only access to an index built by `build_index`."""
     def __init__(self, path):
         self.connection = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
         self.connection.row_factory = sqlite3.Row
@@ -107,22 +109,27 @@ class SearchIndex:
         self.close()
 
     def document(self, doc_id):
+        """A review's stored fields, or None."""
         row = self.connection.execute("SELECT * FROM documents WHERE doc_id=?", (doc_id,)).fetchone()
         return dict(row) if row else None
 
     def term_statistics(self, term):
+        """A term's document frequency (df) and collection frequency (cf), or None."""
         row = self.connection.execute("SELECT * FROM terms WHERE term=?", (term,)).fetchone()
         return dict(row) if row else None
 
     def postings(self, term):
+        """The reviews containing a term, with its count (tf) in each."""
         return [dict(row) for row in self.connection.execute(
             "SELECT p.doc_id,p.tf FROM postings p JOIN terms t USING(term_id) WHERE t.term=? ORDER BY p.doc_id", (term,))]
 
     def document_terms(self, doc_id):
+        """A review's word counts as {term: count}."""
         return dict(self.connection.execute(
             "SELECT t.term,p.tf FROM postings p JOIN terms t USING(term_id) WHERE p.doc_id=?", (doc_id,)))
 
     def search(self, query, drug=None, limit=10, k1=1.2, b=0.75):
+        """Rank reviews with BM25, optionally only those of one drug, and return the top `limit`."""
         if limit < 1 or not math.isfinite(k1) or k1 <= 0 or not math.isfinite(b) or not 0 <= b <= 1:
             raise ValueError("Require limit >= 1, finite k1 > 0, and 0 <= b <= 1")
         scores = defaultdict(float)

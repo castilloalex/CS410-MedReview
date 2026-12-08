@@ -1,4 +1,4 @@
-
+"""Pool each method's top 10 results per query for relevance judging. Run: python -m medreview.pool"""
 import csv
 from pathlib import Path
 
@@ -45,6 +45,7 @@ Q01_RELEVANT = {
 
 
 def collect_results(index, query_id, query, drug):
+    """Merge the three methods' top 10 for one query into one row per review."""
     methods = {
         "TF-IDF": search_tfidf,
         "BM25": lambda idx, q, drug=None, limit=10:
@@ -104,6 +105,7 @@ def collect_results(index, query_id, query, drug):
 
 
 def main():
+    """Pool every query and write reports/relevance_judgments_pool.csv."""
     index = SearchIndex("data/index/reviews.sqlite")
 
     output_path = Path("reports/relevance_judgments_pool.csv")

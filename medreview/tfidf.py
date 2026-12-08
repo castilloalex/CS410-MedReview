@@ -1,3 +1,4 @@
+"""TF-IDF ranking over the search index."""
 import math
 from collections import defaultdict
 

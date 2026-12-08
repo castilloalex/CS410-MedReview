@@ -1,6 +1,6 @@
 # AI-assisted code
 # Model: Opus 5.5 (max effort)
-"""Checks for the summaries. Run from the MedReview folder after `python -m medreview all`.
+"""Checks for the summaries. Run from the repository root after `python -m medreview all`.
 
     python -m medreview.summary.evaluate                 # all three checks, about 10 minutes
     python -m medreview.summary.evaluate --part table    # one check

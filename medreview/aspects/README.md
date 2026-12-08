@@ -1,12 +1,14 @@
 # Aspects: sentence classification and side-effect extraction
 
 Labels each review sentence as `effectiveness`, `side_effects`, or `neither`, and
-extracts each drug's most commonly reported side effects.
+extracts each drug's most commonly reported side effects. The
+[summary](../summary/README.md) package uses both.
 
-Needs `pandas`, `scikit-learn`, and `joblib` (`pip install -r requirements.txt`).
-Run commands from the `MedReview` folder, after `python -m medreview prepare`.
+Needs the packages in `requirements.txt`. `classify` and the code below work straight
+from the repository; `sample`, `evaluate`, and `side-effects` need the cleaned data from
+`python -m medreview all`. Run commands from the repository root.
 
-## Use from the app
+## Use from code
 
 ```python
 from medreview.aspects import classify_review, extract_side_effects, SideEffectTable
@@ -79,6 +81,16 @@ Side-effect table columns: `pct` is the share of the drug's reviews mentioning t
 side effect, and `lift` is that share divided by the all-drug rate. `treated` marks
 terms matching a condition that makes up at least 10% of the drug's reviews; `top()`
 hides them unless `include_treated=True`.
+
+## Output files
+
+| Location | Contents |
+| --- | --- |
+| `data/labels/aspect_labels.csv` | 120 hand-labeled sentences |
+| `data/aspects/side_effects_by_drug.csv` | Side effects per drug |
+| `data/aspects/aspect_logreg.joblib` | Trained model (gitignored; `evaluate` creates it) |
+| `reports/aspect_eval.csv`, `aspect_predictions.csv` | Evaluation scores and per-sentence predictions |
+| `reports/aspects_summary.md` | Summary of the aspect work, with results |
 
 ## Known limits
 

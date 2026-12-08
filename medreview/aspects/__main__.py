@@ -1,4 +1,4 @@
-"""Command line for the aspect work. Run from the MedReview folder.
+"""Command line for the aspect work. Run from the repository root.
 
     python -m medreview.aspects sample        # write sentences to hand-label
     python -m medreview.aspects evaluate      # keyword vs logistic regression

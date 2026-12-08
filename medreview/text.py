@@ -9,6 +9,7 @@ TAG = re.compile(r"</?[A-Za-z][^>]*>")
 
 
 def clean_text(value: str) -> str:
+    """Decode HTML entities, remove tags and control characters, and collapse whitespace."""
     value = unicodedata.normalize("NFKC", value or "")
     for _ in range(3):
         decoded = html.unescape(value)
@@ -24,9 +25,11 @@ def clean_text(value: str) -> str:
 
 
 def tokenize(text: str) -> list[str]:
+    """Lowercase word tokens, keeping inner apostrophes. Used for reviews and queries alike."""
     # Keep stopwords, numbers and negation; preserve readable text separately.
     return TOKEN.findall(unicodedata.normalize("NFKC", text).casefold().replace("’", "'"))
 
 
 def duplicate_key(text: str) -> str:
+    """The form of a cleaned review used to detect duplicate text."""
     return text.casefold().replace("’", "'")

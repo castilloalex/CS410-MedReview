@@ -6,7 +6,9 @@ whether the drug worked, and which side effects people report.
 
 Needs the index from `python -m medreview all` and the packages in `requirements.txt`.
 The logistic regression sentiment model (`python -m medreview.sentiment train`) is
-used when it exists; otherwise VADER. Run commands from the `MedReview` folder.
+used when it exists; otherwise VADER. Run commands from the repository root.
+
+How to use the app is described in the [main README](../../README.md#using-the-app).
 
 ## Commands
 
@@ -70,6 +72,25 @@ The pieces can be used separately: `parse_query`, `retrieve` (BM25, TF-IDF or RM
 | `render.py` | HTML for the app; review text is always escaped. |
 | `__main__.py`, `evaluate.py` | Command line and checks. |
 | `../../app.py` | The Streamlit app. |
+
+## The app
+
+`app.py` is a thin Streamlit layer over this package: it calls `parse_query`, `retrieve`,
+`build_profile`, `summarize`, and `compare_drugs`, and draws the result with `render.py`.
+
+- The index, drug catalog, side-effect table, sentiment models, and each drug's profile
+  are cached, so only the first question about a drug is slow.
+- The "How this works" tables read `reports/aspect_eval.csv`, `reports/sentiment_eval.csv`,
+  and the retrieval judgments, and are left out when those files are missing.
+- Without the index, the app shows the commands to build it and stops.
+- Set the `MEDREVIEW_DATA` environment variable to use a data folder other than `data/`.
+
+## Output files
+
+| Location | Contents |
+| --- | --- |
+| `reports/summary_checks.json` | Results of `python -m medreview.summary.evaluate` |
+| `reports/summaries_summary.md` | Summary of this part, with results |
 
 ## Known limits
 
