@@ -1,3 +1,10 @@
+"""Command line for cleaning, indexing and BM25 search. Run from the repository root.
+
+    python -m medreview all       # download if needed, clean, and build the index
+    python -m medreview prepare   # download if needed and clean only
+    python -m medreview build     # build the index from the cleaned files
+    python -m medreview search "sleep groggy" --drug "Trazodone" --limit 5
+"""
 import argparse
 import json
 from pathlib import Path

@@ -1,3 +1,4 @@
+"""RM3 ranking: BM25 followed by query expansion from the top results."""
 from collections import Counter
 from .text import tokenize
 import math

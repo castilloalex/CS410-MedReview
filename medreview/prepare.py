@@ -18,6 +18,7 @@ MEMBERS = {"test": "drugsComTest_raw.tsv", "train": "drugsComTrain_raw.tsv"}
 
 
 def sha256(path):
+    """SHA-256 hex digest of a file."""
     digest = hashlib.sha256()
     with Path(path).open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
@@ -26,6 +27,7 @@ def sha256(path):
 
 
 def download(path):
+    """Download the UCI archive to `path` unless it is already there."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists():
@@ -39,6 +41,7 @@ def download(path):
 
 
 def integer(value, minimum, maximum=None):
+    """Parse a whole number in [minimum, maximum], or raise ValueError."""
     number = float(value)
     if not number.is_integer() or number < minimum or (maximum is not None and number > maximum):
         raise ValueError("Invalid integer range")
@@ -46,6 +49,7 @@ def integer(value, minimum, maximum=None):
 
 
 def prepare(archive_path, output_dir):
+    """Clean the raw reviews into train.jsonl and test.jsonl and return the cleaning report."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     counts = Counter()

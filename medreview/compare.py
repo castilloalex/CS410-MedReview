@@ -1,8 +1,10 @@
+"""Print TF-IDF, BM25 and RM3 results for one query. Run: python -m medreview.compare"""
 from .index import SearchIndex
 from .tfidf import search_tfidf
 from .rm3 import search_rm3
 
 def compare_search(query, drug=None, limit=10):
+    """Print each method's top results for one query."""
     index = SearchIndex("data/index/reviews.sqlite")
 
     try:

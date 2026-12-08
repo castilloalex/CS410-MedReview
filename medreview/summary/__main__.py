@@ -1,6 +1,6 @@
 # AI-assisted code
 # Model: Opus 5.5 (max effort)
-"""Command line for the summaries. Run from the MedReview folder.
+"""Command line for the summaries. Run from the repository root.
 
     python -m medreview.summary "Does trazodone help with sleep and does it make you feel groggy?"
     python -m medreview.summary "nausea" --drug Sertraline --method rm3 --limit 30

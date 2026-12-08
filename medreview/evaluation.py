@@ -1,8 +1,10 @@
+"""Precision@10 and nDCG@10 from the judged pool. Run: python -m medreview.evaluation"""
 import numpy as np
 import pandas as pd
 from pathlib import Path
 
 def compute_ndcg(results, qrels, k=10):
+    """Mean nDCG@k over the judged queries."""
     def dcg(relevances):
         # return sum((2 ** rel - 1) / np.log2(i + 2) for i, rel in enumerate(relevances[:k]))
         dcg_simple = sum(rel / np.log2(i + 2) for i, rel in enumerate(relevances[:k]))
@@ -26,6 +28,7 @@ def compute_ndcg(results, qrels, k=10):
     return np.mean(ndcg_scores)
 
 def compute_precision(results, qrels, k=10):
+    """Mean Precision@k over the judged queries."""
     precision_scores = []
     for qid, query_results in results.items():
         if qid not in qrels:
@@ -43,6 +46,7 @@ def compute_precision(results, qrels, k=10):
 
 
 def load_qrels_and_results(file_path):
+    """Read the judged spreadsheet into relevance judgments and each method's ranked results."""
     df = pd.read_excel(file_path)
 
     # Store relevance judgments
@@ -86,6 +90,7 @@ def load_qrels_and_results(file_path):
 
 
 def main():
+    """Print Precision@10 and nDCG@10 for each method."""
     file_path = (
         Path(__file__).resolve().parent.parent
         / "reports"

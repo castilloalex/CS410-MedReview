@@ -1,1 +1,1 @@
-"""Dataset preparation and reusable lexical index for MedReview."""
+"""MedReview: search and summarize Drugs.com medication reviews."""

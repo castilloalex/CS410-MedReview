@@ -1,6 +1,6 @@
 # AI-assisted code
 # Model: Opus 5.5 (medium effort)
-"""Command line for the sentiment work. Run from the MedReview folder.
+"""Command line for the sentiment work. Run from the repository root.
 
     python -m medreview.sentiment train       # tune C on a held-out part of train, fit, save
     python -m medreview.sentiment evaluate    # VADER vs logistic regression on the test split
