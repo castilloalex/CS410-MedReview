@@ -69,7 +69,7 @@ Each stage is a separate package with its own README covering usage, implementat
 
 | Stage | Code | Documentation | Results |
 | --- | --- | --- | --- |
-| Cleaning, search index, ranking methods, retrieval evaluation | `medreview/*.py` | [medreview/README.md](medreview/README.md) | [part1_summary.md](reports/part1_summary.md) |
+| Cleaning, search index, ranking methods, retrieval evaluation | `medreview/*.py` | [medreview/README.md](medreview/README.md) | [data_index_summary.md](reports/data_index_summary.md) |
 | Review sentiment (VADER and logistic regression) | `medreview/sentiment/` | [medreview/sentiment/README.md](medreview/sentiment/README.md) | [sentiment_summary.md](reports/sentiment_summary.md) |
 | Sentence aspects and side-effect extraction | `medreview/aspects/` | [medreview/aspects/README.md](medreview/aspects/README.md) | [aspects_summary.md](reports/aspects_summary.md) |
 | Question parsing, summaries, and the app | `medreview/summary/`, `app.py` | [medreview/summary/README.md](medreview/summary/README.md) | [summaries_summary.md](reports/summaries_summary.md) |

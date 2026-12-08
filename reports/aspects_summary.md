@@ -40,6 +40,8 @@ Accuracy is 0.633 for `keyword`, 0.533 for `logreg-cv`, and 0.642 for `logreg-we
 
 Keyword matching and the weakly trained model perform about the same, which is expected because the second learns from the first's labels. Logistic regression trained only on the hand labels is weakest; about 96 training sentences per fold is too few. With 120 sentences, differences of a few points are not reliable. Effectiveness has the lowest recall for every method.
 
+The summaries and the app use the keyword classifier, which needs no model file and performs about as well as the weakly trained model.
+
 ## Example errors (keyword classifier)
 
 The most common error is a missed sentence: 22 of the 44 keyword errors are effectiveness or side-effect sentences labeled `neither` because they contain no listed cue.
@@ -55,12 +57,6 @@ The most common error is a missed sentence: 22 of the 44 keyword errors are effe
 ## Side-effect table
 
 `data/aspects/side_effects_by_drug.csv` covers 2,592 drugs (24,922 drug and side-effect pairs) built from all cleaned reviews with the keyword classifier. For example, the top reported side effects for Metformin are diarrhea (22% of its 338 reviews), weight loss (22%), and nausea (15%); for Trazodone the top one is drowsiness (19% of 786 reviews). Some entries are not true side effects: Trazodone also lists anxiety and depression, which many reviewers had before taking it. Weight loss for Metformin may be a wanted effect. These percentages are mentions in reviews, not clinical rates.
-
-## Remaining work
-
-The aspect code, evaluation, and side-effect table promised in the proposal are complete. What remains for this part:
-
-- Hand off to Lee for the summaries and Streamlit app: `classify_review` and `SideEffectTable` are ready to use (see `medreview/aspects/README.md`). The app should use the keyword classifier, which needs no model file and performs as well as the trained model.
 
 ## Challenges
 

@@ -12,7 +12,7 @@ Cleaning, indexing, and BM25 search need no third-party packages. The retrieval 
 | `python -m medreview prepare` | Downloads if needed and cleans only. Use after changing cleaning rules. Does not update the index. |
 | `python -m medreview build` | Builds the index from the existing cleaned files. Use after cleaning or changing tokenization. |
 | `python -m medreview search "sleep groggy" --drug "Trazodone" --limit 5` | Prints the top BM25 results as JSON: review text, rating, and score. |
-| `python -m medreview.validate` | Checks the generated files against each other and writes `reports/part1_results.json`. |
+| `python -m medreview.validate` | Checks the generated files against each other and writes `reports/data_index_results.json`. |
 | `python -m medreview.compare` | Prints the TF-IDF, BM25, and RM3 results for "sleep groggy" on Trazodone, one after another. |
 | `python -m medreview.pool` | Pools the top 10 results of each method for 25 queries into `reports/relevance_judgments_pool.csv` for relevance judging. |
 | `python -m medreview.evaluation` | Reports Precision@10 and nDCG@10 for each method from the judged `reports/relevance_judgments_pool.xlsx`. |
@@ -146,9 +146,9 @@ Because the pool holds only each method's top 10, the ideal ranking used by nDCG
 | `data/processed/cleaning_report.json` | Cleaning counts and file hashes |
 | `data/index/reviews.sqlite` | Search index |
 | `data/index/reviews.json` | Index statistics |
-| `reports/part1_results.json` | Full-data validation results |
+| `reports/data_index_results.json` | Full-data validation results |
 | `reports/relevance_judgments_pool.csv`, `.xlsx` | Pooled results and the judged copy |
-| `reports/part1_summary.md` | Summary of the cleaning and indexing work |
+| `reports/data_index_summary.md` | Summary of the cleaning and indexing work |
 
 The raw data, cleaned files, and index are gitignored. `python -m medreview all` recreates them.
 

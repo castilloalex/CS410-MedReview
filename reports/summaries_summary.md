@@ -12,7 +12,7 @@ by `python -m medreview.summary.evaluate`.
   in the index and keeps the other content words as search words ("help sleep groggy").
   Side effects in the question are found with the aspect lexicon, so "groggy" becomes a
   question about drowsiness, while "help with insomnia" names the problem being treated.
-- **Retrieval for one drug.** BM25, TF-IDF, or RM3, using the Part 2 functions unchanged.
+- **Retrieval for one drug.** BM25, TF-IDF, or RM3, using `search_tfidf` and `search_rm3` unchanged.
   TF-IDF and RM3 score every review containing a query word before filtering by drug, so a
   drug-filtered RM3 query took about 14 seconds. They now receive a `DrugView` that holds
   only the drug's postings but the full index's statistics, so the results are unchanged.
@@ -36,7 +36,7 @@ by `python -m medreview.summary.evaluate`.
 | TF-IDF through `DrugView` vs `search_tfidf` on the full index (25 judged queries, top 10) | 25 of 25 identical; 6.7 s on the full index, 0.36 s with `DrugView` |
 | RM3 through `DrugView` vs `search_rm3` on the full index | 25 of 25 identical; 345 s on the full index, 0.56 s with `DrugView` |
 | Drug-wide side-effect counts vs `data/aspects/side_effects_by_drug.csv` | 24,922 of 24,922 drug and side-effect pairs equal |
-| Tests (`tests/test_summary.py`, including the app on a small dataset) | 8 new tests; all 19 project tests pass on Python 3.10 with Streamlit 1.40 and 1.65 |
+| Tests (`tests/test_summary.py`, including the app on a small dataset) | 8 tests; all 19 project tests pass on Python 3.10 with Streamlit 1.40 and 1.65 |
 
 ## Effectiveness-only sentiment
 

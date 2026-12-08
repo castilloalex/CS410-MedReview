@@ -51,7 +51,7 @@ clf.predict(["It worked well.", "Made me sick."])
 
 ## Results
 
-On the 53,753 test reviews, logistic regression reaches 0.780 accuracy and 0.632 macro-F1; VADER reaches 0.577 and 0.413. The full table and discussion are in [reports/sentiment_summary.md](../../reports/sentiment_summary.md).
+On the 53,753 test reviews, logistic regression reaches 0.781 accuracy and 0.633 macro-F1; VADER reaches 0.577 and 0.413. The full table and discussion are in [reports/sentiment_summary.md](../../reports/sentiment_summary.md).
 
 ## Output files
 
